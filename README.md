@@ -43,14 +43,18 @@ flowchart LR
     A --> Z[Zoom]
 ```
  
-## Tech stack
- 
-- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
-- **AI:** resume parsing and RAG-based screening, rubric evaluation, semantic search
-- **Voice:** Vapi, with ElevenLabs and Azure voices
-- **Data:** Neon (Postgres), Upstash Redis
-- **Infrastructure:** Railway
-- **Integrations:** WhatsApp, Zoom, Resend and Gmail/SMTP, Google sign-in
+| Layer | Choice |
+| --- | --- |
+| Product UI | Next.js 14, React 18, TypeScript, Tailwind, Radix |
+| Auth | NextAuth, OTP, Google OAuth, role checks on every protected route |
+| Hiring API | FastAPI, SQLAlchemy, PostgreSQL |
+| AI service | FastAPI, structured prompts, embeddings, background jobs |
+| Models | Groq and OpenRouter, split by task |
+| Voice | Vapi, in the browser |
+| Documents | PDF and Word extraction, with a fallback parser when the primary extractor fails |
+| Cache and limits | Redis |
+| Data model | Campaigns, applications, interview reports, rubrics, outreach, credits, university placement |
+
 ## Who it is for
 
 | Person | What they can do |
@@ -103,7 +107,7 @@ The Next.js app does not talk to the models directly for scoring. It calls the h
 
 PostgreSQL holds the source of truth. Redis caches application lists and detail pages, with an explicit bypass when a recruiter needs the score that was just written. Long work (bulk parsing, re-scoring a campaign) runs on a background worker so a serverless timeout cannot cut it off halfway.
 
-## Engineering I would walk through in an interview
+## Engineering decisions worth discussing
 
 **Rubrics are data, not a prompt I edit by hand.**  
 A recruiter builds criteria, weights, sub-criteria, and pass thresholds. The screening service turns that structure into the evaluation, checks that weights still mean what they should, and writes a score per criterion plus an overall match. When a recruiter says the model got someone wrong, that feedback is stored and fed into the next run.
@@ -141,19 +145,6 @@ Parsed resumes are embedded so a recruiter can ask questions across a pool ("who
 - In-app notifications when an interview finishes or fails
 - Email OTP, Google sign-in, and role-based sessions
 
-## Stack
-
-| Layer | Choice |
-| --- | --- |
-| Product UI | Next.js 14, React 18, TypeScript, Tailwind, Radix |
-| Auth | NextAuth, OTP, Google OAuth, role checks on every protected route |
-| Hiring API | FastAPI, SQLAlchemy, PostgreSQL |
-| AI service | FastAPI, structured prompts, embeddings, background jobs |
-| Models | Groq and OpenRouter, split by task |
-| Voice | Vapi, in the browser |
-| Documents | PDF and Word extraction, with a fallback parser when the primary extractor fails |
-| Cache and limits | Redis |
-| Data model | Campaigns, applications, interview reports, rubrics, outreach, credits, university placement |
 
 ## How I work, visible in this system
 
@@ -162,6 +153,11 @@ Parsed resumes are embedded so a recruiter can ask questions across a pool ("who
 - I design the failure path before the happy path. Unscored interviews, partial uploads, and expired links each have a defined outcome.
 - I put a cache in front of slow reads, and I give the UI a way to ignore it when the underlying record just changed.
 - I cut the system on service boundaries so the screen, the system of record, and the model can move independently.
+
+## Traction
+ 
+- Delivered a paid contract for a UK-based client
+- Ran proof-of-concept deployments with two recruitment consultancies
 
 ## Scope
 
