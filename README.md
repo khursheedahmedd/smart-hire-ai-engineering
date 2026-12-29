@@ -36,7 +36,7 @@ flowchart LR
     C[Candidate] --> W
     W --> A[Backend API]
     A --> S[Resume RAG service]
-    A --> D[(Neon Postgres)]
+    A --> D[(Supabase Postgres)]
     A --> Q[(Upstash Redis)]
     A --> V[Vapi voice AI]
     A --> M[WhatsApp and email]
