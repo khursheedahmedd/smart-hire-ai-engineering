@@ -1,23 +1,56 @@
 # Smart Hire AI
 
-**An AI hiring platform I designed and built.** This page is for recruiters and hiring managers deciding whether to hire me. It is not a sales pitch for the product.
-
-The production source stays private. This repository is the engineering write-up.
-
-**Khursheed Ahmed** · [github.com/khursheedahmedd](https://github.com/khursheedahmedd)
-
----
-
+**An AI recruitment platform that takes a role from job description to a ranked shortlist and a first-round interview report.**
+ 
+Built by **Khursheed Ahmed**, AI Engineer and Full Stack Developer, Founder of Smart Hire AI.
+Open to remote AI Engineer and Full Stack roles: [khursheed6577@gmail.com](mailto:khursheed6577@gmail.com)
+ 
+▶ **[Watch the 90-second demo](https://youtu.be/MvpT-2aDRUQ)** · 🌐 **[smarthireai.online](https://www.smarthireai.online/)**
+ 
+> This is a showcase repository. The product source code is private. I'm happy to walk through the architecture and code decisions in an interview.
+ 
+## The problem
+ 
+One role can draw hundreds of applications. Reading them all and phone-screening the good ones takes days, and the shortlist still depends on who got read first.
+ 
 ## What I built
-
-Smart Hire AI takes a role from a blank campaign to a ranked shortlist.
-
-A recruiter defines the job, the screening rubric, and the interview. Candidates apply through a public link, an embed on a company site, or a bulk resume upload. The system parses each resume, scores it against that rubric, and can hold people who miss a hard requirement. People who move forward sit a voice interview. The transcript is scored on its own, against the same role, so a strong CV cannot hide a weak conversation.
-
-Recruiters then compare candidates, leave notes, invite a colleague onto the campaign, and move someone from applied to selected.
-
-I owned the product end to end: the recruiter and candidate interfaces, the hiring API, the AI scoring services, and the production path that keeps long jobs from dying inside a web request.
-
+ 
+| Area | What it does |
+|---|---|
+| **Job setup** | Turns a pasted or uploaded job description into a filled-in campaign |
+| **Custom rubrics** | Weighted criteria, sub-criteria, deal-breakers and reusable templates |
+| **Resume screening** | 0–100% match score with reasoning for every criterion |
+| **Human feedback loop** | A recruiter corrects a score and the whole campaign is re-evaluated |
+| **Semantic search** | Natural-language search across the candidate database |
+| **AI voice interviews** | Real-time interviews in 13 languages that adapt to the resume and answers |
+| **Proctoring** | Face, tab-switch, fullscreen and multi-monitor detection, with recording |
+| **Interview reports** | Competency scores backed by quotes from the transcript |
+| **Outreach** | AI screening conversations over WhatsApp and voice calls |
+| **Hiring workflow** | Career page embed, team permissions, Zoom scheduling and email templates |
+ 
+## Architecture
+ 
+```mermaid
+flowchart LR
+    R[Recruiter] --> W[Next.js web app]
+    C[Candidate] --> W
+    W --> A[Backend API]
+    A --> S[Resume RAG service]
+    A --> D[(Neon Postgres)]
+    A --> Q[(Upstash Redis)]
+    A --> V[Vapi voice AI]
+    A --> M[WhatsApp and email]
+    A --> Z[Zoom]
+```
+ 
+## Tech stack
+ 
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS
+- **AI:** resume parsing and RAG-based screening, rubric evaluation, semantic search
+- **Voice:** Vapi, with ElevenLabs and Azure voices
+- **Data:** Neon (Postgres), Upstash Redis
+- **Infrastructure:** Railway
+- **Integrations:** WhatsApp, Zoom, Resend and Gmail/SMTP, Google sign-in
 ## Who it is for
 
 | Person | What they can do |
